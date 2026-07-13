@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Padel AI — outreach checklist</title>
+<style>
+  :root {
+    --bg:#f6f7f9; --card:#ffffff; --ink:#16181d; --mut:#6b7280;
+    --line:#e5e7eb; --acc:#0E8A4E; --done:#9ca3af;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#101216; --card:#191c22; --ink:#eceef2; --mut:#8b93a1;
+            --line:#262a32; --acc:#2fbf78; --done:#5b616c; }
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:var(--bg); color:var(--ink);
+         font:16px/1.45 -apple-system, "SF Pro Text", Segoe UI, Roboto, sans-serif;
+         padding:16px 12px calc(24px + env(safe-area-inset-bottom)); max-width:640px; margin:0 auto; }
+  header { padding:8px 4px 14px; }
+  h1 { font-size:20px; font-weight:700; }
+  .progress { display:flex; align-items:center; gap:10px; margin-top:8px; }
+  .bar { flex:1; height:6px; border-radius:3px; background:var(--line); overflow:hidden; }
+  .bar i { display:block; height:100%; width:0; background:var(--acc); border-radius:3px;
+           transition:width .25s ease; }
+  .count { font-size:13px; color:var(--mut); font-variant-numeric:tabular-nums; white-space:nowrap; }
+  h2 { font-size:15px; font-weight:700; margin:22px 4px 2px; }
+  .sub { font-size:12.5px; color:var(--mut); margin:0 4px 8px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; overflow:hidden; }
+  a.row { display:flex; align-items:center; gap:12px; padding:12px 14px;
+          text-decoration:none; color:inherit; border-top:1px solid var(--line);
+          -webkit-tap-highlight-color:rgba(0,0,0,.06); }
+  a.row:first-child { border-top:none; }
+  .tick { flex:none; width:26px; height:26px; border-radius:50%; border:2px solid var(--line);
+          display:flex; align-items:center; justify-content:center; font-size:15px; color:transparent; }
+  .main { flex:1; min-width:0; }
+  .name { font-weight:600; font-size:15.5px; display:flex; align-items:center; gap:6px; }
+  .name .vf { color:var(--acc); font-size:13px; }
+  .meta { font-size:12.5px; color:var(--mut); overflow:hidden; text-overflow:ellipsis;
+          white-space:nowrap; margin-top:1px; }
+  .fol { flex:none; font-size:13px; font-weight:600; color:var(--mut);
+         font-variant-numeric:tabular-nums; }
+  .done .tick { background:var(--acc); border-color:var(--acc); color:#fff; }
+  .done .name, .done .fol { color:var(--done); }
+  .done .name { text-decoration:line-through; text-decoration-thickness:1.5px; }
+  .done .meta { color:var(--done); }
+  footer { margin-top:26px; text-align:center; }
+  footer button { background:none; border:none; color:var(--mut); font-size:13px;
+                  text-decoration:underline; padding:8px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>🎾 Padel AI — outreach checklist</h1>
+  <div class="progress"><div class="bar"><i id="fill"></i></div><span class="count" id="count"></span></div>
+</header>
+<div id="app"></div>
+<footer><button id="reset">reset all</button></footer>
+<script>
+const DATA = [{"title": "Coach-creators & tips accounts", "sub": "Primary targets — their audience is exactly our user", "items": [{"u": "thepadelschool", "f": "250k", "v": true, "d": "anchor pick — biggest English padel-education brand"}, {"u": "lasse_padel", "f": "152k", "v": true, "d": "DK creator — helping you win more"}, {"u": "mik_padel", "f": "105k", "v": false, "d": "Padel tips & tricks ✍🏼 @justpadel_com MIK5 for 5% off @justpadel_com @"}, {"u": "padeldrive", "f": "98k", "v": true, "d": "“why you suck at padel” — AI-analysis native"}, {"u": "aleriaspadelcoach", "f": "89k", "v": true, "d": "tactical corrections, Abu Dhabi"}, {"u": "padelwings", "f": "70k", "v": true, "d": "🇩🇪🇵🇱Jenny & Thommy🇩🇪 | Padel Couple 🎾 Padel learn and improve Code tot"}, {"u": "otronivelpadel", "f": "50k", "v": true, "d": "🌎 Your online padel coach ▶️ 75.000 Youtube Subscribers 🎾 Follow for t"}, {"u": "padelbryant", "f": "42k", "v": true, "d": "🎾 Helping beginners improve 📚 Calm confidence. Simple systems. 🙏🏼 Inne"}, {"u": "jorgegarciapadel", "f": "41k", "v": false, "d": "🔹 Padel Coach | Dubai 📍 @padel26.ae 🔹 Helping players improve their ga"}, {"u": "fitfalconetipadel", "f": "41k", "v": false, "d": "📍BALI 🇮🇩 Pro padel player @makinapadel 🚀 Padel tips to take you to ano"}, {"u": "coach_gabo84", "f": "37k", "v": false, "d": "Gabo Loredo | @tigerpadel Simplifying Padel Global Coaching • Analogie"}, {"u": "richybailey_coach", "f": "30k", "v": true, "d": "USA national coach — US wedge"}, {"u": "demid_padel", "f": "30k", "v": true, "d": "𝗣𝗔𝗗𝗘𝗟 𝗢𝗡 𝗔𝗡𝗗 𝗢𝗙𝗙 𝗖𝗢𝗨𝗥𝗧 NEWS | REVIEWS | TRAININGS | TOURNAMENTS 🇺🇦🇪🇸🇬🇧"}, {"u": "padelwithmax", "f": "24k", "v": true, "d": "✝️ By grace alone through faith alone 🎾 Daily Padel content 🛒 @padelde"}, {"u": "clempadel", "f": "23k", "v": true, "d": "🎾 Kiné du sport & coach padel 🧠 Progresser, mieux jouer & kiffer 🤝 @os"}, {"u": "zitounpadel", "f": "23k", "v": false, "d": "📍 Rotterdam • Coach • Player ✉️ DM for (online) coaching 👑 Subscribe f"}, {"u": "padelmobility", "f": "20k", "v": false, "d": "Move better. Get stronger. Stay injury free 🎾 Padel mobility & perform"}, {"u": "elcordopadel", "f": "14k", "v": true, "d": "Entrenador de Padel // Coach // PF 🎾@masquepadel_cordoba 🎾@masquepadel"}, {"u": "padeltrainer_bob", "f": "12k", "v": true, "d": "🔥 Weekly Padel Tips & Game Insights 🇳🇱 Certified Padel Trainer & Coach"}, {"u": "elprofefranlozano", "f": "10k", "v": false, "d": "🎾 Te ayudo a MEJORAR TU PADEL 👉🏼 Consejos, humor y mas Pádel 😅 Dejá de"}, {"u": "maxengland.padel", "f": "9.0k", "v": true, "d": "🛍️ Founder of MaxPadel Ltd. 🎾 Top 50 UK Padel Player 📺 Former candidat"}, {"u": "b_padel_", "f": "8.4k", "v": false, "d": "🏀 From Pro Hooper To 🎾 Padel Bloopers 🇬🇧 Top 120 🎥 BTS in Padel | Comm"}, {"u": "padel_albert", "f": "8.0k", "v": false, "d": "🎾 Want to improve your padel game? Follow for 👉🏻 Tips • Tactics • Tech"}, {"u": "markspadel", "f": "7.1k", "v": false, "d": "🏆 Together we level up your padel skills Coaching • Tactics • Challeng"}, {"u": "thepadel_iq", "f": "6.9k", "v": false, "d": "🧠 𝗧𝗛𝗘 𝗣𝗔𝗗𝗘𝗟 𝗜𝗤™️| 𝗯𝘆 𝗘𝘁𝗵𝗮𝗻 𝗕𝗮𝗿𝗱𝗼 📊 Pro Player | Ranked British N.6 📚 D"}, {"u": "harrisjaggerpadel", "f": "5.5k", "v": false, "d": "comedy angle — before/after AI bit"}, {"u": "peakpadel.co", "f": "1.8k", "v": false, "d": "🎾 Professional Padel Tips 🎓 For Players & Coaches 🏆 Training, Techniqu"}]}, {"title": "Media / highlight pages", "sub": "Paid shoutouts, cheap reach", "items": [{"u": "menacepadelhq", "f": "293k", "v": true, "d": "most-followed padel page, sells promos"}, {"u": "padeladdict", "f": "214k", "v": true, "d": "🌐 La web líder en contenido sobre pádel. 🛍️ Usa PADELADDICT para 10% e"}, {"u": "somos_padel_", "f": "166k", "v": true, "d": "¡Todo lo que necesitas saber sobre el pádel! 🚀 Sorteos exclusivos 🎁 @e"}, {"u": "thesangill", "f": "141k", "v": true, "d": "Padel. Pro access. Denmark and around the world. Babolat | CUPRA | Pad"}, {"u": "padelforall_", "f": "115k", "v": false, "d": "Canal de Youtube de Padel formado por @therealyesus - @alegalan96 y @m"}, {"u": "padelrulez", "f": "109k", "v": false, "d": "🛍 @zonadepadel 🥎codice sconto 10%👉🏻𝗣𝗔𝗗𝗘𝗟𝗥𝗨𝗟𝗘𝗭𝟭𝟬 ~ 🎾 @dopadelclub 🔥codi"}, {"u": "energy.padel", "f": "109k", "v": true, "d": "🎾 @tiendapadelpoint CUPÓN 15% :ENERGYPADEL 👓 @addictive_technical_eyew"}, {"u": "efectopadel", "f": "97k", "v": true, "d": "⭐️ Hay un poco de vida en mi pádel ⭐️ 🍋 @padelnuestro 👉🏽 10% 👉🏽EFECTOP"}, {"u": "padelnewsnetwork", "f": "50k", "v": true, "d": "PNN The Home of Padel 🏟️ 🎙️ @worldpadelshow 📩padelnnagency@gmail.com 🎬"}, {"u": "padelfunzone", "f": "40k", "v": false, "d": "SERVING YOU THE BEST PADEL MOMENTS 👇Code: Padelfunzone for 10% OFF (@p"}, {"u": "thebestofpadel", "f": "39k", "v": false, "d": "🎾 Covering everything Padel 🗒️ Highlights, memes, news, tips & destina"}, {"u": "padelnl", "f": "36k", "v": false, "d": "🦁| Hét platform voor Nederlandse padellers 📤| Samenwerking? DM!"}, {"u": "padeuxpadel", "f": "30k", "v": false, "d": "All the greatest shots, tips and fun from the world of Padel! 🎾😍 DM if"}, {"u": "hypedpadel", "f": "23k", "v": false, "d": "🤝 ~ Daily Padel Content 📥 ~ Business —> DM / hypedpadel@gmail.com 🎾 ~ "}, {"u": "padelpuntnl", "f": "13k", "v": false, "d": "🥇 | Snelst groeiende padel community van NL!🇳🇱 📹 | Padel video’s, nieu"}, {"u": "lovinpadel", "f": "13k", "v": true, "d": "🎾 Everything Padel, All in One Place 🔥 5M+ Monthly Views 📍 Dubai High "}, {"u": "padel.america", "f": "8.3k", "v": false, "d": "🔴📺 Visit our YouTube channel ⬇️"}]}, {"title": "Pro players", "sub": "Ambassador / authority plays", "items": [{"u": "peterconsuegra", "f": "96k", "v": true, "d": "🎾 Jugador profesional de pádel 🏓 Patrocinado por @noxpadel y @padelmar"}, {"u": "yann.schuerch", "f": "30k", "v": true, "d": "ROAD TO PADEL PRO 🌍 Chasing First FIP Point 🇩🇪 Best Ranking: 186 🎾 Spo"}, {"u": "santiagopadel12", "f": "28k", "v": true, "d": "USA national team — US wedge"}, {"u": "padelpicasso", "f": "13k", "v": true, "d": "🎾 Putting Australian padel on the map 📍Madrid 🇦🇺 No°1 padel player"}, {"u": "julitopadel", "f": "10k", "v": true, "d": "Padel Lifestyle. 🫱🏼‍🫲🏽@xnrgyclub @allesvoorpadel @adidaspadel @padeltr"}, {"u": "loock_padelpro", "f": "6.3k", "v": true, "d": "🏓 Professional Padel player 📍Coach @netsetpadel BOOK A LESSON - 📞06302"}]}, {"title": "Academies & coach networks", "sub": "B2B — coaches adopt the app with their students", "items": [{"u": "hello_padel", "f": "196k", "v": false, "d": "⚠️ own app — partnership only, no ads"}, {"u": "m3padelacademy", "f": "72k", "v": true, "d": "📍@m3padelcenter Madrid 💪🏼 Training programs 🤩 Professional circuit coa"}, {"u": "mauriandrini", "f": "37k", "v": true, "d": "Hello Padel founder — see caveat"}, {"u": "padeltravelofficial", "f": "27k", "v": true, "d": "🎾 | Tailored Programs & International Events 🎯 | Elite Padel Coaching "}, {"u": "empower_padel", "f": "20k", "v": false, "d": "global women's padel community"}, {"u": "balipadelacademy", "f": "20k", "v": false, "d": "🎾 7x Covered Premium Courts 💦 Pool, Sauna, Ice bath 🥗 @bandeja.restaur"}, {"u": "padellege", "f": "19k", "v": false, "d": "⚠️ gamified education app — competitor/cross-promo"}, {"u": "theonepadelacademy", "f": "12k", "v": true, "d": "🌱Growing padel across Asia & the world. 🌏15 years of building success "}, {"u": "sepadelacademy", "f": "1.5k", "v": false, "d": "African coach-certification body"}]}, {"title": "Micro coaches", "sub": "Seeding / free-account ambassador pool", "items": [{"u": "padelbasix", "f": "4.6k", "v": false, "d": "Certified Coach of the @fcp__reference ✍️ | @padelhousemaroc Ambassado"}, {"u": "xander_veys", "f": "3.3k", "v": false, "d": "🇧🇪 Head Coach @belgiumpadelacademy MA @modelsoffice 🎓Fresno State Alum"}, {"u": "londonpadelcoach", "f": "3.2k", "v": false, "d": "📍 @game4padel 💫 @corkpadeluk 🎓 @padelmba @padelmba_uk Certified Head C"}, {"u": "robplayspadel", "f": "2.5k", "v": true, "d": "🎾 Player & Coach @theonepadelacademy 🗒️ Level 2 - PadelMBA PLUS Certif"}, {"u": "coach_chris_padel", "f": "1.7k", "v": false, "d": "Full time Padel player 119 in the UK Sponsored- Bull Padel Ambassador-"}, {"u": "padelcoachreggie", "f": "1.4k", "v": false, "d": "LTA Level 2 Padel Instructor Coach @advantagepadeluk_nottingham & @vid"}, {"u": "padel_coach_iggy", "f": "1.2k", "v": false, "d": "Let go, let God🍃 Head Coach @aurapadelclub 🎾 @head_padel"}, {"u": "thepadel_frame", "f": "1.2k", "v": false, "d": "Content Creator for Padel Players, Clubs & Communities. 🎾 Reels 📸 Matc"}, {"u": "riqqpadel", "f": "1.1k", "v": false, "d": "Head coach @powerhousepadel Ambassador : @earnfit_official Sponsor: @m"}, {"u": "rayespadelcoach", "f": "783", "v": false, "d": "📍Jeddah @padelion_sa @dunesracquetclub 🎾Padel Coach 🎓M3|HPA🥉🥈 🤝 @mesos"}, {"u": "padelwithethan", "f": "745", "v": false, "d": "Padel Coach | Durban Africa Padel La Lucia @africapadel Sponsored by @"}, {"u": "david_padelcoach", "f": "729", "v": false, "d": "🇪🇸🇶🇦 📍 Doha 🎾 Padel coach in @padelinqatar @toptierqa @jovoygcc @go4wi"}, {"u": "strictlypadel.siya", "f": "580", "v": false, "d": "🌟 🌟 Certified @padelMba Coach 🏓 @africapadel 💪 Passionate Padel Player"}, {"u": "swpadelcoaching", "f": "454", "v": false, "d": "CERTIFIED PADEL COACH Individual & Group coaching Proudly sponsored by"}]}];
+const KEY = "padel-outreach-done-v1";
+const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } };
+const save = s => localStorage.setItem(KEY, JSON.stringify(s));
+let state = load();
+
+const app = document.getElementById("app");
+let total = 0;
+DATA.forEach(sec => {
+  const h = document.createElement("h2"); h.textContent = sec.title;
+  const p = document.createElement("p"); p.className = "sub"; p.textContent = sec.sub;
+  const card = document.createElement("div"); card.className = "card";
+  sec.items.forEach(it => {
+    total++;
+    const a = document.createElement("a");
+    a.className = "row"; a.dataset.u = it.u;
+    a.href = "https://www.instagram.com/" + it.u + "/";
+    a.target = "_blank"; a.rel = "noopener";
+    a.innerHTML = '<span class="tick">✓</span><span class="main"><span class="name">@' + it.u +
+      (it.v ? ' <span class="vf">✓</span>' : '') + '</span><span class="meta"></span></span>' +
+      '<span class="fol">' + it.f + '</span>';
+    a.querySelector(".meta").textContent = it.d;
+    a.addEventListener("click", ev => {
+      if (ev.target.closest(".tick")) {            // tap the circle = toggle only, no open
+        ev.preventDefault();
+        state[it.u] ? delete state[it.u] : state[it.u] = 1;
+      } else {
+        state[it.u] = 1;                            // tap the row = open + mark done
+      }
+      save(state); render();
+    });
+    card.appendChild(a);
+  });
+  app.append(h, p, card);
+});
+
+function render() {
+  let done = 0;
+  document.querySelectorAll("a.row").forEach(a => {
+    const d = !!state[a.dataset.u];
+    a.classList.toggle("done", d);
+    if (d) done++;
+  });
+  document.getElementById("fill").style.width = (100 * done / total) + "%";
+  document.getElementById("count").textContent = done + " / " + total;
+}
+document.getElementById("reset").addEventListener("click", () => {
+  if (confirm("Clear all " + total + " check marks?")) { state = {}; save(state); render(); }
+});
+window.addEventListener("pageshow", () => { state = load(); render(); });
+render();
+</script>
+</body>
+</html>
